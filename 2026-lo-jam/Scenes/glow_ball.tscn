@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d4hdix8ddas0t"]
+
+[ext_resource type="Script" uid="uid://k5ek6wxno01p" path="res://Scripts/glow_ball.gd" id="1_sfbxw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bma48"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coil2"]
+emission_enabled = true
+emission = Color(0.8862745, 0.8352941, 0.3019608, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_a2foq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clhuh"]
+
+[node name="GlowBall" type="Area3D" unique_id=646777875 groups=["collectibles"]]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_sfbxw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=459715527]
+shape = SubResource("SphereShape3D_bma48")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1280985314]
+material_override = SubResource("StandardMaterial3D_coil2")
+mesh = SubResource("SphereMesh_a2foq")
+surface_material_override/0 = SubResource("StandardMaterial3D_clhuh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

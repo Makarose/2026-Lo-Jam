@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://baxabnb5dpjun" path="res://Scenes/player.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/glow_ball.tscn" id="2_jjvhh"]
 
 [sub_resource type="Environment" id="Environment_jjgbg"]
+glow_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_bma48"]
 
@@ -22,6 +24,9 @@ script = ExtResource("1_bo1nx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2091908708]
 environment = SubResource("Environment_jjgbg")
+
+[node name="GlowBall" parent="WorldEnvironment" unique_id=1042999882 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035648346, -1.3722229, 2.3156037)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=652903636]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.341651, 0)
