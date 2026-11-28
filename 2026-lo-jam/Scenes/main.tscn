@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cfqero0h6u1nr"]
+
+[ext_resource type="PackedScene" uid="uid://dihq3mikr3e44" path="res://Assets/mainguy.glb" id="1_jjgbg"]
+
+[sub_resource type="Environment" id="Environment_jjgbg"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bma48"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(0.16328055, 0.2912294, 0.17623118, 1)
+
+[node name="Main" type="Node3D" unique_id=645636739]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2091908708]
+environment = SubResource("Environment_jjgbg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=652903636]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.341651, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=769324501]
+transform = Transform3D(1, 0, 0, 0, 0.9063078, 0.4226183, 0, -0.4226183, 0.9063078, 0, 2.516355, 5.7348557)
+
+[node name="mainguy" parent="." unique_id=1015101794 instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74294996, 0.89134383, 0.5878453)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1968494578]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.75249124, -2.6928563, -0.25813222)
+mesh = SubResource("PlaneMesh_bma48")
+surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
