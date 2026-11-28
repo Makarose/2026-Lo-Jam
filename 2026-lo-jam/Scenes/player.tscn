@@ -12,3 +12,6 @@ script = ExtResource("1_cvnsp")
 shape = SubResource("SphereShape3D_a2foq")
 
 [node name="mainguy" parent="." unique_id=1015101794 instance=ExtResource("2_6t5aa")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1174825718]
+transform = Transform3D(1, 4.8265555e-08, -1.603143e-07, 4.8265584e-08, 0.83378196, 0.5520938, 1.603143e-07, -0.5520938, 0.83378196, 0, 3, 7.506442)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cfqero0h6u1nr"]
 
 [ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scripts/main.gd" id="1_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://dihq3mikr3e44" path="res://Assets/mainguy.glb" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://baxabnb5dpjun" path="res://Scenes/player.tscn" id="2_8gbba"]
 
 [sub_resource type="Environment" id="Environment_jjgbg"]
 
@@ -9,6 +9,13 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
 albedo_color = Color(0.16328055, 0.2912294, 0.17623118, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a2foq"]
+size = Vector3(1.9367676, 1, 1.9429932)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bma48"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bma48"]
 
 [node name="Main" type="Node3D" unique_id=645636739]
 script = ExtResource("1_bo1nx")
@@ -19,13 +26,27 @@ environment = SubResource("Environment_jjgbg")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=652903636]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.341651, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=769324501]
-transform = Transform3D(1, 0, 0, 0, 0.9063078, 0.4226183, 0, -0.4226183, 0.9063078, 0, 2.516355, 5.7348557)
-
-[node name="mainguy" parent="." unique_id=1015101794 instance=ExtResource("1_jjgbg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74294996, 0.89134383, 0.5878453)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1968494578]
-transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.75249124, -2.6928563, -0.25813222)
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1968494578]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, -0.75249124, -1.8533549, -0.25813222)
 mesh = SubResource("PlaneMesh_bma48")
 surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=2063010989]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1929442721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000122067984, 0, 0.0025024342)
+shape = SubResource("BoxShape3D_a2foq")
+
+[node name="Player" parent="." unique_id=301303305 instance=ExtResource("2_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8300606, 0)
+metadata/_edit_group_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=296355149]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1176434638]
+transform = Transform3D(3.6129158, 0, 0, 0, 3.6803524, 0, 0, 0, 4.852195, -7.307762, 0, 0)
+shape = SubResource("BoxShape3D_bma48")
+debug_color = Color(0.7372549, 0.2784314, 0.92941177, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1629487210]
+mesh = SubResource("BoxMesh_bma48")
