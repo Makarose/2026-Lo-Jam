@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cfqero0h6u1nr"]
 
-[ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scenes/main.gd" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dihq3mikr3e44" path="res://Assets/mainguy.glb" id="1_jjgbg"]
 
 [sub_resource type="Environment" id="Environment_jjgbg"]
