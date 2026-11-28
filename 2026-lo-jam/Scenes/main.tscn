@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cfqero0h6u1nr"]
 
+[ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scenes/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dihq3mikr3e44" path="res://Assets/mainguy.glb" id="1_jjgbg"]
 
 [sub_resource type="Environment" id="Environment_jjgbg"]
@@ -10,6 +11,7 @@
 albedo_color = Color(0.16328055, 0.2912294, 0.17623118, 1)
 
 [node name="Main" type="Node3D" unique_id=645636739]
+script = ExtResource("1_bo1nx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2091908708]
 environment = SubResource("Environment_jjgbg")
