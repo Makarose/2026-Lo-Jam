@@ -1,9 +1,13 @@
 extends CharacterBody3D
 
+@onready var globe_count_label = $GlobeCount/GlobeCount
+
 @export var _rotation_speed: float = TAU * 2
 
 @export var SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+
+var globe_count: int = 0 
 
 
 func _physics_process(delta: float) -> void:
@@ -33,3 +37,8 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
+	
+#add globe count plus 1
+func add_globe():
+	globe_count += 1
+	globe_count_label.text = "Globes: " + str(globe_count)

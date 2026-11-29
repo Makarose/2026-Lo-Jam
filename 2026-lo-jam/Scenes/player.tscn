@@ -22,4 +22,13 @@ debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
 [node name="Camera3D" type="Camera3D" parent="." unique_id=979157613]
 transform = Transform3D(1, 0, 0, 0, 0.88802016, 0.45980453, 0, -0.45980453, 0.88802016, 0, 1.5660976, 6.3832207)
 
+[node name="GlobeCount" type="CanvasLayer" parent="." unique_id=202946884]
+
+[node name="GlobeCount" type="Label" parent="GlobeCount" unique_id=965441684]
+offset_left = 39.0
+offset_top = 401.0
+offset_right = 110.0
+offset_bottom = 424.0
+text = "Globes: 0"
+
 [editable path="Pivot/mainguy"]

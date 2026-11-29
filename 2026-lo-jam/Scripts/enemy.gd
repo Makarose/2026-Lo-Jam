@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 			closest_globe = item
 
 
-	# chase closest globe or stop if no globes
+	#chase closest globe or stop if no globes
 	if is_instance_valid(closest_globe):
 		var offset = closest_globe.global_position - global_position
 		var direction = (Vector3(offset.x, 0, offset.z)).normalized()
