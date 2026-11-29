@@ -21,6 +21,7 @@ script = ExtResource("1_sfbxw")
 shape = SubResource("SphereShape3D_bma48")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1280985314]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_coil2")
 mesh = SubResource("SphereMesh_a2foq")
 surface_material_override/0 = SubResource("StandardMaterial3D_clhuh")

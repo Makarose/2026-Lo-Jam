@@ -9,14 +9,16 @@ radius = 1.0327053
 [node name="Player" type="CharacterBody3D" unique_id=301303305 groups=["player"]]
 script = ExtResource("1_cvnsp")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1174825718]
-transform = Transform3D(1, 4.8265555e-08, -1.603143e-07, 4.8265584e-08, 0.83378196, 0.5520938, 1.603143e-07, -0.5520938, 0.83378196, 0, 3, 7.506442)
-
-[node name="mainguy" parent="." unique_id=883512349 instance=ExtResource("2_6t5aa")]
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057739643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008332849, -1.3803675, -0.038462996)
 shape = SubResource("SphereShape3D_clhuh")
 debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
 
-[editable path="mainguy"]
+[node name="Pivot" type="Node3D" parent="." unique_id=655927977]
+
+[node name="mainguy" parent="Pivot" unique_id=883512349 instance=ExtResource("2_6t5aa")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=979157613]
+transform = Transform3D(1, 0, 0, 0, 0.88802016, 0.45980453, 0, -0.45980453, 0.88802016, 0, 1.5660976, 6.3832207)
+
+[editable path="Pivot/mainguy"]
