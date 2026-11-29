@@ -42,10 +42,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000122067984, 0, 0.0025024342)
 shape = SubResource("BoxShape3D_a2foq")
 
-[node name="Player" parent="." unique_id=301303305 instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8300606, 0)
-metadata/_edit_group_ = true
-
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=296355149]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1176434638]
@@ -55,3 +51,6 @@ debug_color = Color(0.7372549, 0.2784314, 0.92941177, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1629487210]
 mesh = SubResource("BoxMesh_bma48")
+
+[node name="Player" parent="." unique_id=301303305 instance=ExtResource("2_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5830338, 0)
