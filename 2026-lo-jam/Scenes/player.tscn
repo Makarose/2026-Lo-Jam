@@ -8,6 +8,7 @@ radius = 1.0327053
 
 [node name="Player" type="CharacterBody3D" unique_id=301303305 groups=["player"]]
 script = ExtResource("1_cvnsp")
+SPEED = 10.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057739643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008332849, -1.3803675, -0.038462996)

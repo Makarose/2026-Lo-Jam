@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://baxabnb5dpjun" path="res://Scenes/player.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/glow_ball.tscn" id="2_jjvhh"]
+[ext_resource type="Script" uid="uid://dqh5h3f734s3r" path="res://Scripts/spawner_globes.gd" id="4_jjvhh"]
 
 [sub_resource type="Environment" id="Environment_jjgbg"]
 glow_enabled = true
@@ -53,7 +54,12 @@ debug_color = Color(0.7372549, 0.2784314, 0.92941177, 1)
 mesh = SubResource("BoxMesh_bma48")
 
 [node name="Player" parent="." unique_id=301303305 instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5830338, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.5830338, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2112278149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8044205, 8.336243)
+
+[node name="SpawnerGlobes" type="Node3D" parent="." unique_id=1781871419]
+script = ExtResource("4_jjvhh")
+globe_count = 25
+packed_scene = ExtResource("2_jjvhh")
