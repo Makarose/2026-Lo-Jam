@@ -13,7 +13,7 @@ emission_energy_multiplier = 2.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clhuh"]
 
-[node name="GlowBall" type="Area3D" unique_id=646777875 groups=["collectibles"]]
+[node name="Globes" type="Area3D" unique_id=646777875 groups=["collectibles", "globes"]]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 script = ExtResource("1_sfbxw")
 

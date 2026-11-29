@@ -8,7 +8,6 @@
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1478725560 groups=["enemy"]]
 script = ExtResource("1_hghv2")
-packed_scene = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=236049326]
 mesh = SubResource("CapsuleMesh_a2foq")

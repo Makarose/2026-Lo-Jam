@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6pf7yhfkod3t" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://baxabnb5dpjun" path="res://Scenes/player.tscn" id="2_8gbba"]
-[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/glow_ball.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/globes.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://b138trlvp6hh5" path="res://Scenes/enemy.tscn" id="3_kry3j"]
 [ext_resource type="Script" uid="uid://dqh5h3f734s3r" path="res://Scripts/spawner_globes.gd" id="4_jjvhh"]
 [ext_resource type="Script" uid="uid://wki4k7bm8y5r" path="res://Scripts/enemy_spawner.gd" id="6_21xkr"]
@@ -28,7 +28,7 @@ script = ExtResource("1_bo1nx")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2091908708]
 environment = SubResource("Environment_jjgbg")
 
-[node name="GlowBall" parent="WorldEnvironment" unique_id=1042999882 instance=ExtResource("2_jjvhh")]
+[node name="Globes" parent="WorldEnvironment" unique_id=1042999882 instance=ExtResource("2_jjvhh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035648346, -1.3722229, 2.3156037)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=652903636]

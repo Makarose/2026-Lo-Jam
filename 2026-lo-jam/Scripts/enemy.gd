@@ -1,11 +1,25 @@
 extends CharacterBody3D
 
 
+
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
-	pass
+	var all_items: Array[Node] = get_tree().get_nodes_in_group("globes")
+	var closest_globe = null
+	var shortest_distance = INF
+
+	for item in all_items:
+		print("Found item: ", item.name)
+		
+	for item in all_items:
+		var d = global_position.distance_to(item.global_position)
+		if d < shortest_distance:
+			shortest_distance = d
+			closest_globe = item
+	
+	print("Closest: ", closest_globe.name)
 
 
 func _physics_process(delta: float) -> void:

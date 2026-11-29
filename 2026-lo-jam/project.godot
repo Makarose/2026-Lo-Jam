@@ -24,6 +24,7 @@ window/stretch/aspect="expand"
 player="Main character"
 collectibles=""
 enemy=""
+globes=""
 
 [input]
 
