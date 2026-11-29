@@ -14,3 +14,5 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.name == "Player" or body.is_in_group("player"):
 		queue_free()
+	if body.name == "Enemy" or body.is_in_group("enemy"):
+		queue_free()
