@@ -75,4 +75,3 @@ packed_scene = ExtResource("3_kry3j")
 [node name="DayNightCycle" type="Node" parent="." unique_id=496641157 node_paths=PackedStringArray("sun")]
 script = ExtResource("7_6bp64")
 sun = NodePath("../Sun")
-day_length = 120

@@ -3,7 +3,7 @@ extends Node
 @export var sun = DirectionalLight3D
 @export var day_length = 10
 
-var time = 90
+var time = 7.5 #make 3/4 of day_length amount to start game in day time
 var is_night: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -24,6 +24,8 @@ func _process(delta: float) -> void:
 	if now_night != is_night:
 		is_night = now_night
 		if is_night:
+			get_tree().get_first_node_in_group("player").can_move = false
 			print("Night started")
 		else:
+			get_tree().get_first_node_in_group("player").can_move = true
 			print("Day started")
