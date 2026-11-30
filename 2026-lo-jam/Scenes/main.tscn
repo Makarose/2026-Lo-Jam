@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b138trlvp6hh5" path="res://Scenes/enemy.tscn" id="3_kry3j"]
 [ext_resource type="Script" uid="uid://dqh5h3f734s3r" path="res://Scripts/spawner_globes.gd" id="4_jjvhh"]
 [ext_resource type="Script" uid="uid://wki4k7bm8y5r" path="res://Scripts/enemy_spawner.gd" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://crrlof0um3ck6" path="res://Scripts/day_night_cycle.gd" id="7_6bp64"]
 
 [sub_resource type="Environment" id="Environment_jjgbg"]
+background_mode = 2
 glow_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_bma48"]
@@ -31,7 +33,7 @@ environment = SubResource("Environment_jjgbg")
 [node name="Globes" parent="WorldEnvironment" unique_id=1042999882 instance=ExtResource("2_jjvhh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035648346, -1.3722229, 2.3156037)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=652903636]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=652903636]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.341651, 0)
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1968494578]
@@ -63,9 +65,14 @@ transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 20.80
 
 [node name="SpawnerGlobes" type="Node3D" parent="." unique_id=1781871419]
 script = ExtResource("4_jjvhh")
-globe_count = 25
+globe_count = 1000
 packed_scene = ExtResource("2_jjvhh")
 
 [node name="SpawnerEnemy" type="Node3D" parent="." unique_id=455939544]
 script = ExtResource("6_21xkr")
 packed_scene = ExtResource("3_kry3j")
+
+[node name="DayNightCycle" type="Node" parent="." unique_id=496641157 node_paths=PackedStringArray("sun")]
+script = ExtResource("7_6bp64")
+sun = NodePath("../Sun")
+day_length = 120

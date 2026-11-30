@@ -8,7 +8,7 @@ extends CharacterBody3D
 @export var SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-var globe_count: int = 20
+var globe_count: int = 0
 var max_globes_in_ring: int = 20
 var ring_radius: int = 3
 
