@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4hdix8ddas0t"]
 
-[ext_resource type="Script" uid="uid://k5ek6wxno01p" path="res://Scripts/glow_ball.gd" id="1_sfbxw"]
+[ext_resource type="Script" uid="uid://k5ek6wxno01p" path="res://Scripts/globes.gd" id="1_sfbxw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bma48"]
 
