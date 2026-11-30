@@ -25,6 +25,8 @@ player="Main character"
 collectibles=""
 enemy=""
 globes=""
+ring_globes=""
+night_enemy=""
 
 [input]
 

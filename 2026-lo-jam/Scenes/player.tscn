@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://diiwif2gswi2t" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://cw0b7ffute1gq" path="res://Assets/mainguy.glb" id="2_6t5aa"]
-[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/globes.tscn" id="2_vgqql"]
+[ext_resource type="PackedScene" uid="uid://djtvkb6b08agi" path="res://Scenes/ring_globes.tscn" id="2_vgqql"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_clhuh"]
 radius = 1.0327053

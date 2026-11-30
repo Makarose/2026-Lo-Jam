@@ -8,11 +8,11 @@
 
 [sub_resource type="PrismMesh" id="PrismMesh_clhuh"]
 
-[node name="NightEnemy" type="CharacterBody3D" unique_id=1783256102]
+[node name="NightEnemy" type="CharacterBody3D" unique_id=1783256102 groups=["night_enemy"]]
 script = ExtResource("1_8gqfq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864710614]
-transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2.2, 0, 0, 0)
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
 shape = SubResource("CylinderShape3D_bma48")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1201778829]
