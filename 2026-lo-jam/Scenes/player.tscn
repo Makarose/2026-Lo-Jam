@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://diiwif2gswi2t" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://cw0b7ffute1gq" path="res://Assets/mainguy.glb" id="2_6t5aa"]
+[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/globes.tscn" id="2_vgqql"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_clhuh"]
 radius = 1.0327053
 
 [node name="Player" type="CharacterBody3D" unique_id=301303305 groups=["player"]]
 script = ExtResource("1_cvnsp")
+globe_scene = ExtResource("2_vgqql")
 SPEED = 10.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057739643]

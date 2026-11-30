@@ -2,12 +2,15 @@ extends CharacterBody3D
 
 @onready var globe_count_label = $GlobeCount/GlobeCount
 
+@export var globe_scene: PackedScene
 @export var _rotation_speed: float = TAU * 2
 
 @export var SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-var globe_count: int = 0 
+var globe_count: int = 20
+var max_globes_in_ring: int = 20
+var ring_radius: int = 3
 
 
 func _physics_process(delta: float) -> void:
@@ -15,9 +18,21 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	# Puts collected globes in a ring around player
+	if Input.is_action_just_pressed("drop_globes"):
+		var globes_in_ring: int = min(globe_count, max_globes_in_ring)
+		
+		for i in range(globes_in_ring):
+			var new_globe = globe_scene.instantiate()
+			var globe_angle = TAU / globes_in_ring * i
+			get_tree().current_scene.add_child(new_globe)
+			new_globe.global_position = global_position + Vector3(cos(globe_angle) * ring_radius, -1, sin(globe_angle) * ring_radius)
+			
+			print("Globes Dropped!")
+			print(globes_in_ring)
+			print(new_globe)
+			print(globe_angle)
+		
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
