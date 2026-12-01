@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctnn5012x2t8s" path="res://Scripts/night_enemy.gd" id="1_8gqfq"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bma48"]
+radius = 1.052
 
 [sub_resource type="TorusMesh" id="TorusMesh_a2foq"]
 
@@ -12,7 +13,6 @@
 script = ExtResource("1_8gqfq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864710614]
-transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
 shape = SubResource("CylinderShape3D_bma48")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1201778829]

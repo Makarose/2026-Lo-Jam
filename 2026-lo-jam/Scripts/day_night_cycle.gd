@@ -1,22 +1,25 @@
 extends Node
 
 @export var sun: DirectionalLight3D
-@export var day_length = 10
+@export var day_length = 100
 @export var day_enemy_scene: PackedScene
 @export var night_enemy_scene: PackedScene
 @onready var sun_pivot: Node3D = %SunPivot
+@export var spawn_radius: float = 50.0
 
 
-var time = 7.5 #make 3/4 of day_length amount to start game in day time
+var time = 75 #make 3/4 of day_length amount to start game in day time
 var is_night: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sun_pivot.rotation_degrees.y = 90.0
 	var day_enemy = day_enemy_scene.instantiate()
-	day_enemy.position = Vector3(randf_range(-100, 100), 0, randf_range(-100, 100))
+	var angle := randf() * TAU
+	var dist: float = sqrt(randf()) * spawn_radius
+	day_enemy.position = Vector3(cos(angle) * dist, 1, sin(angle) * dist)
 	add_child(day_enemy)
-	print(day_enemy)
+	print(day_enemy.position)
 	
 
 
@@ -37,7 +40,9 @@ func _process(delta: float) -> void:
 			for day_enemy in get_tree().get_nodes_in_group("day_enemy"):
 				day_enemy.queue_free()
 			var night_enemy = night_enemy_scene.instantiate()
-			night_enemy.position = Vector3(randf_range(-100, 100), 0, randf_range(-100, 100))
+			var angle := randf() * TAU
+			var dist: float = sqrt(randf()) * spawn_radius
+			night_enemy.position = Vector3(cos(angle) * dist, 0, sin(angle) * dist)
 			add_child(night_enemy)	
 			print("Night started")
 			print(night_enemy)
@@ -48,7 +53,9 @@ func _process(delta: float) -> void:
 			for night_enemy in get_tree().get_nodes_in_group("night_enemy"):
 				night_enemy.queue_free()
 			var day_enemy = day_enemy_scene.instantiate()
-			day_enemy.position = Vector3(randf_range(-100, 100), 0, randf_range(-100, 100))
+			var angle := randf() * TAU
+			var dist: float = sqrt(randf()) * spawn_radius
+			day_enemy.position = Vector3(cos(angle) * dist, 0, sin(angle) * dist)
 			add_child(day_enemy)	
 			print("Day started")
 			print(day_enemy)

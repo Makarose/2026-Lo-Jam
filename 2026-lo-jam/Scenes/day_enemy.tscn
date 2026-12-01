@@ -6,7 +6,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bma48"]
 
-[node name="DayEnemy" type="CharacterBody3D" unique_id=1478725560 groups=["enemy"]]
+[node name="DayEnemy" type="CharacterBody3D" unique_id=1478725560 groups=["day_enemy"]]
 script = ExtResource("1_hghv2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=236049326]

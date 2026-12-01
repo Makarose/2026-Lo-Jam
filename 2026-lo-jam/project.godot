@@ -23,10 +23,10 @@ window/stretch/aspect="expand"
 
 player="Main character"
 collectibles=""
-enemy=""
 globes=""
 ring_globes=""
 night_enemy=""
+day_enemy=""
 
 [input]
 
