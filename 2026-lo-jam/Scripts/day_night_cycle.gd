@@ -4,16 +4,20 @@ extends Node
 @export var day_length = 10
 @export var day_enemy_scene: PackedScene
 @export var night_enemy_scene: PackedScene
+@onready var sun_pivot: Node3D = %SunPivot
+
 
 var time = 7.5 #make 3/4 of day_length amount to start game in day time
 var is_night: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	sun_pivot.rotation_degrees.y = 90.0
 	var day_enemy = day_enemy_scene.instantiate()
 	day_enemy.position = Vector3(randf_range(-100, 100), 0, randf_range(-100, 100))
 	add_child(day_enemy)
 	print(day_enemy)
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
