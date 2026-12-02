@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://djtvkb6b08agi" path="res://Scenes/ring_globes.tscn" id="2_vgqql"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_clhuh"]
-radius = 1.0327053
 
 [node name="Player" type="CharacterBody3D" unique_id=301303305 groups=["player"]]
 script = ExtResource("1_cvnsp")
@@ -32,5 +31,22 @@ offset_top = 401.0
 offset_right = 110.0
 offset_bottom = 424.0
 text = "Globes: 0"
+
+[node name="LivesCount" type="CanvasLayer" parent="." unique_id=1079737592]
+
+[node name="LivesCount" type="Label" parent="LivesCount" unique_id=1494482919]
+offset_left = 41.0
+offset_top = 353.0
+offset_right = 112.0
+offset_bottom = 376.0
+text = "Lives: 3"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2133636990]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=604265790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008332849, -1.3803675, -0.038462996)
+shape = SubResource("SphereShape3D_clhuh")
+debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
 
 [editable path="Pivot/mainguy"]

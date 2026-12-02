@@ -24,3 +24,9 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+
+
+	for i in get_slide_collision_count():
+		var hit = get_slide_collision(i).get_collider()
+		if hit.is_in_group("player"):
+			hit.lose_life()

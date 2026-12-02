@@ -3,13 +3,14 @@
 [ext_resource type="Script" uid="uid://ctnn5012x2t8s" path="res://Scripts/night_enemy.gd" id="1_8gqfq"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bma48"]
-radius = 1.052
+radius = 1.25
 
 [sub_resource type="TorusMesh" id="TorusMesh_a2foq"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_clhuh"]
 
 [node name="NightEnemy" type="CharacterBody3D" unique_id=1783256102 groups=["night_enemy"]]
+collision_layer = 2
 script = ExtResource("1_8gqfq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864710614]

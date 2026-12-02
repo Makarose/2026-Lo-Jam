@@ -27,6 +27,7 @@ globes=""
 ring_globes=""
 night_enemy=""
 day_enemy=""
+day_night_cycle=""
 
 [input]
 

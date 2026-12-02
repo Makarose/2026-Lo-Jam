@@ -9,6 +9,7 @@ extends Node
 
 
 var time = 7.5 #make 3/4 of day_length amount to start game in day time
+var last_lives: int = 3
 var is_night: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -25,6 +26,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	if player.lives_count < last_lives:
+		last_lives = player.lives_count
+		time = day_length * 0.5
 	time += delta
 	if time >= day_length: 
 		time -= day_length

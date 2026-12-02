@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 @onready var globe_count_label = $GlobeCount/GlobeCount
+@onready var lives_count_label: Label = $LivesCount/LivesCount
 
 @export var globe_scene: PackedScene
 @export var _rotation_speed: float = TAU * 2
@@ -11,6 +12,8 @@ const JUMP_VELOCITY = 4.5
 var globe_count: int = 0
 var max_globes_in_ring: int = 20
 var ring_radius: int = 3
+
+var lives_count: int = 3
 
 var can_move: bool = true
 
@@ -64,3 +67,8 @@ func _physics_process(delta: float) -> void:
 func add_globe():
 	globe_count += 1
 	globe_count_label.text = "Globes: " + str(globe_count)
+		
+func lose_life():
+	lives_count -= 1
+	lives_count_label.text = "Lives: " + str(lives_count)
+	print(lives_count)
