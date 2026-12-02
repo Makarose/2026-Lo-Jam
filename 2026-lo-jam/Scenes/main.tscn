@@ -17,7 +17,7 @@ glow_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
 albedo_color = Color(0.16328055, 0.2912294, 0.17623118, 1)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_6bp64"]
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_vg8so"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_a2foq"]
 top_radius = 51.089844
@@ -44,17 +44,17 @@ surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
 [node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=2063010989]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1929442721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000122067984, 0, 0.0025024342)
-shape = SubResource("CylinderShape3D_6bp64")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012206752, 0.98465323, 0.002502434)
+shape = SubResource("WorldBoundaryShape3D_vg8so")
 
 [node name="Player" parent="." unique_id=301303305 instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.926395, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.3471875, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2112278149]
 transform = Transform3D(1, 0, 0, 0, 0.83276194, 0.5536312, 0, -0.5536312, 0.83276194, 0, 18.495766, 60.331116)
 
 [node name="SpawnerGlobes" type="Node3D" parent="." unique_id=1781871419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9990803, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.998935, 0)
 script = ExtResource("4_jjvhh")
 globe_count = 100
 packed_scene = ExtResource("2_jjvhh")

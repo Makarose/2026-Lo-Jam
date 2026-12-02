@@ -16,5 +16,5 @@ func _on_body_entered(body: Node3D) -> void:
 		body.add_globe()
 		queue_free()
 		
-	if body.name == "Enemy" or body.is_in_group("enemy"):
+	if body.name == "day_enemy" or body.is_in_group("day_enemy"):
 		queue_free()
