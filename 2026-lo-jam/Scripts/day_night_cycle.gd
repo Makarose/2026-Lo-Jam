@@ -2,13 +2,13 @@ extends Node
 
 @export var sun: DirectionalLight3D
 @export var day_length = 10
+@export var time = 7.5 #make 3/4 of day_length amount to start game in day time
 @export var day_enemy_scene: PackedScene
 @export var night_enemy_scene: PackedScene
 @onready var sun_pivot: Node3D = %SunPivot
 @export var spawn_radius: float = 20
+@export var time_bar: TextureProgressBar
 
-
-var time = 7.5 #make 3/4 of day_length amount to start game in day time
 var last_lives: int = 3
 var is_night: bool = false
 
@@ -33,6 +33,8 @@ func _process(delta: float) -> void:
 	time += delta
 	if time >= day_length: 
 		time -= day_length
+	
+	time_bar.value = 1.0 - fmod(time / day_length + 0.5, 1.0)
 		
 	var day_fraction = time / day_length
 	sun.rotation_degrees.x = day_fraction * 360.0	

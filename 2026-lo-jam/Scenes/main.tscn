@@ -19,6 +19,16 @@ albedo_color = Color(0.16328055, 0.2912294, 0.17623118, 1)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_vg8so"]
 
+[sub_resource type="Gradient" id="Gradient_clhuh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(0.8985256, 0.55966175, 0.22183517, 1, 0.040916085, 0.19473115, 0.28068873, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bma48"]
+gradient = SubResource("Gradient_clhuh")
+width = 400
+height = 30
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_a2foq"]
 top_radius = 51.089844
 bottom_radius = 51.089844
@@ -59,11 +69,46 @@ script = ExtResource("4_jjvhh")
 globe_count = 100
 packed_scene = ExtResource("2_jjvhh")
 
-[node name="DayNightCycle" type="Node" parent="." unique_id=496641157 node_paths=PackedStringArray("sun")]
+[node name="DayNightCycle" type="Node" parent="." unique_id=496641157 node_paths=PackedStringArray("sun", "time_bar")]
 script = ExtResource("7_6bp64")
 sun = NodePath("../SunPivot/Sun")
 day_enemy_scene = ExtResource("3_kry3j")
 night_enemy_scene = ExtResource("8_344ge")
+time_bar = NodePath("DayNightProgress/TextureProgressBar")
+
+[node name="DayNightProgress" type="CanvasLayer" parent="DayNightCycle" unique_id=821784556]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="DayNightCycle/DayNightProgress" unique_id=516584295]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 110.0
+grow_horizontal = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 1
+nine_patch_stretch = true
+texture_progress = SubResource("GradientTexture2D_bma48")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DayNightCycle/DayNightProgress/TextureProgressBar" unique_id=1870214674]
+custom_minimum_size = Vector2(1152, 50)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="DayLabel" type="Label" parent="DayNightCycle/DayNightProgress/TextureProgressBar/HBoxContainer" unique_id=1939587059]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAY"
+horizontal_alignment = 1
+
+[node name="NightLabel" type="Label" parent="DayNightCycle/DayNightProgress/TextureProgressBar/HBoxContainer" unique_id=368449611]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NIGHT"
+horizontal_alignment = 1
 
 [node name="SunPivot" type="Node3D" parent="." unique_id=1772032203]
 unique_name_in_owner = true
