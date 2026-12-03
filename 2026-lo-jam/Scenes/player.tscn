@@ -12,7 +12,7 @@ globe_scene = ExtResource("2_vgqql")
 SPEED = 10.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057739643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008332849, -1.3803675, -0.038462996)
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -0.008332849, -1.3803675, -0.038462996)
 shape = SubResource("SphereShape3D_clhuh")
 debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
 
@@ -45,7 +45,7 @@ text = "Lives: 3"
 collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=604265790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008332849, -1.3803675, -0.038462996)
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -0.008332849, -1.3803675, -0.038462996)
 shape = SubResource("SphereShape3D_clhuh")
 debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
 
