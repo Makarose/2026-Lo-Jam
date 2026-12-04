@@ -1,5 +1,7 @@
 extends Node
 
+signal night_changed(night: bool)
+
 @export var sun: DirectionalLight3D
 @export var day_length = 10
 @export var time = 7.5 #make 3/4 of day_length amount to start game in day time
@@ -10,7 +12,12 @@ extends Node
 @export var time_bar: TextureProgressBar
 
 var last_lives: int = 3
-var is_night: bool = false
+var is_night: bool = false:
+	set(value):
+		if value == is_night:
+			return
+		is_night = value
+		night_changed.emit(is_night)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
