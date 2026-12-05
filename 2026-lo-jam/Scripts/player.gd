@@ -2,6 +2,9 @@ extends CharacterBody3D
 
 @onready var globe_count_label = $GlobeCount/GlobeCount
 @onready var lives_count_label: Label = $LivesCount/LivesCount
+@onready var nights_survived_label: Label = $NightsSurvived
+
+var nights_survived: int = 0
 
 @export var globe_scene: PackedScene
 @export var _rotation_speed: float = TAU * 2
@@ -34,6 +37,9 @@ func _on_night_changed(night: bool) -> void:
 		if lost_life_tonight:
 			for globe in get_tree().get_nodes_in_group("ring globes"):
 				globe.queue_free()
+		else:
+			nights_survived += 1
+			nights_survived_label.text = "Nights Survived: " + str(nights_survived)
 
 
 func _physics_process(delta: float) -> void:
@@ -73,7 +79,7 @@ func spawn_ring():
 		spawn_globe(TAU / globes_in_ring * i)
 	
 	globe_count -= globes_in_ring
-	globe_count_label.text = str(globe_count)
+	globe_count_label.text = "Globes: " + str(globe_count)
 
 	
 func spawn_globe(angle: float) -> void:
@@ -106,4 +112,6 @@ func lose_life():
 	lost_life_tonight = true
 	lives_count -= 1
 	lives_count_label.text = "Lives: " + str(lives_count)
+	if lives_count <= 0:
+		get_tree().change_scene_to_file("res://Scenes/end_scene.tscn")
 	print(lives_count)

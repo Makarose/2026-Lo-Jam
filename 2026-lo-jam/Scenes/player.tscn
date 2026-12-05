@@ -49,4 +49,11 @@ transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -0.008332849, -1.380367
 shape = SubResource("SphereShape3D_clhuh")
 debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
 
+[node name="NightsSurvived" type="Label" parent="." unique_id=743940942]
+offset_left = 39.0
+offset_top = 313.0
+offset_right = 178.0
+offset_bottom = 336.0
+text = "Nights Survived: 0"
+
 [editable path="Pivot/mainguy"]

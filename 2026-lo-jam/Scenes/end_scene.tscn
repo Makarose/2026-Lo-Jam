@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://00la0pq5y4kn"]
+
+[ext_resource type="Script" uid="uid://dtoqm1cpet2dc" path="res://end_scene.gd" id="1_5pkqa"]
+
+[node name="EndScene" type="Control" unique_id=1740523058]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5pkqa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1546533652]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ReplayButton" type="Button" parent="HBoxContainer" unique_id=1761103706]
+layout_mode = 2
+text = "REPLAY"
+
+[node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=390154303]
+layout_mode = 2
+text = "QUIT"
+
+[node name="MainMenu" type="Button" parent="HBoxContainer" unique_id=264059367]
+layout_mode = 2
+text = "MAIN MENU"
+
+[connection signal="pressed" from="HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

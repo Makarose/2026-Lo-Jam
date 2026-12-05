@@ -74,8 +74,7 @@ day_night_cycle = NodePath("../DayNightCycle")
 [node name="DayNightCycle" type="Node" parent="." unique_id=496641157 node_paths=PackedStringArray("sun", "time_bar")]
 script = ExtResource("7_6bp64")
 sun = NodePath("../SunPivot/Sun")
-day_length = 100
-time = 75.0
+time = 7.5
 day_enemy_scene = ExtResource("3_kry3j")
 night_enemy_scene = ExtResource("8_344ge")
 time_bar = NodePath("DayNightProgress/TextureProgressBar")
