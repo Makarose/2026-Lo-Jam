@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b138trlvp6hh5"]
 
 [ext_resource type="Script" uid="uid://b3ufvuj0lo5cg" path="res://Scripts/day_enemy.gd" id="1_hghv2"]
-[ext_resource type="PackedScene" uid="uid://d1p72kqhfpkbi" path="res://Assets/Models/dayenemy.glb" id="2_h5xbv"]
+[ext_resource type="PackedScene" uid="uid://c14465lepggvv" path="res://Assets/Models/dayenemy.glb" id="2_h5xbv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bn7uo"]
 size = Vector3(2, 2, 2)
@@ -14,4 +14,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_bn7uo")
 debug_color = Color(0.9, 0, 0.7800001, 1)
 
-[node name="dayenemy" parent="." unique_id=590151817 instance=ExtResource("2_h5xbv")]
+[node name="dayenemy" parent="." unique_id=1571600156 instance=ExtResource("2_h5xbv")]
