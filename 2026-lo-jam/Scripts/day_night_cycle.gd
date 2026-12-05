@@ -7,6 +7,7 @@ signal transition_warning
 @onready var night_music: AudioStreamPlayer = $NightMusic
 
 @export var sun: DirectionalLight3D
+@export var anim_sky: AnimationPlayer
 @export var day_length = 10
 @export var time = 5.0 # day_length * 0.5 = start of day
 @export var day_enemy_scene: PackedScene
@@ -28,6 +29,7 @@ var warned: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	anim_sky.assigned_animation = "day_cycle"
 	day_music.play()
 	time = day_length * 0.5
 	sun_pivot.rotation_degrees.y = 90.0
@@ -66,6 +68,7 @@ func _process(delta: float) -> void:
 	time_bar.value = 1.0 - fmod(time / day_length + 0.5, 1.0)
 		
 	var day_fraction = time / day_length
+	anim_sky.seek(day_fraction, true)
 	sun.rotation_degrees.x = day_fraction * 360.0	
 	
 	var now_night = day_fraction < 0.5

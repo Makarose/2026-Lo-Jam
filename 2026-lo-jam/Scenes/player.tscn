@@ -58,7 +58,7 @@ transform = Transform3D(1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0, 1, 0, -1.5237112
 libraries/ = SubResource("AnimationLibrary_5rdsb")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=979157613]
-transform = Transform3D(1, 0, 0, 0, 0.88802016, 0.45980453, 0, -0.45980453, 0.88802016, 0, 1.5660976, 6.3832207)
+transform = Transform3D(1, 0, 0, 0, 0.9956219, 0.093471766, 0, -0.093471766, 0.9956219, 0, 1.5660976, 9.110085)
 
 [node name="GlobeCount" type="CanvasLayer" parent="." unique_id=202946884]
 
