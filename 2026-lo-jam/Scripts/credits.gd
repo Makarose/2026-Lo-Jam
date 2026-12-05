@@ -3,7 +3,9 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	MenuMusic.start()
+	for b in find_children("*", "Button", true, false):
+		b.button_down.connect(UISound.click)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,4 +22,4 @@ func _on_menu_button_pressed() -> void:
 
 
 func _on_play_button_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")

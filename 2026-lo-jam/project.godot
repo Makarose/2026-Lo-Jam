@@ -14,6 +14,11 @@ config/name="2026 Lo Jam"
 run/main_scene="uid://cfqero0h6u1nr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+UISound="*uid://bd7siihwkkrir"
+MenuMusic="*uid://of84ob4f0tym"
+
 [display]
 
 window/stretch/mode="canvas_items"

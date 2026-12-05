@@ -11,10 +11,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r18jl")
 
-[node name="ExitButton" type="Button" parent="." unique_id=624832583]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=558075257]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 344.0
+offset_top = 147.0
+offset_right = 497.0
+offset_bottom = 187.0
+
+[node name="MenuButton" type="Button" parent="HBoxContainer" unique_id=64282741]
+layout_mode = 2
+text = "MENU"
+
+[node name="PlayButton" type="Button" parent="HBoxContainer" unique_id=336419161]
+layout_mode = 2
+text = "PLAY"
+
+[node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=624832583]
+layout_mode = 2
 text = "EXIT"
 
-[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
