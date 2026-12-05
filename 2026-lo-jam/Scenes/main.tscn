@@ -57,8 +57,9 @@ surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012206752, 0.98465323, 0.002502434)
 shape = SubResource("WorldBoundaryShape3D_vg8so")
 
-[node name="Player" parent="." unique_id=301303305 instance=ExtResource("2_8gbba")]
+[node name="Player" parent="." unique_id=301303305 node_paths=PackedStringArray("day_night_cycle") instance=ExtResource("2_8gbba")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.4092598, 0)
+day_night_cycle = NodePath("../DayNightCycle")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2112278149]
 transform = Transform3D(1, 0, 0, 0, 0.83276194, 0.5536312, 0, -0.5536312, 0.83276194, 0, 18.495766, 60.331116)

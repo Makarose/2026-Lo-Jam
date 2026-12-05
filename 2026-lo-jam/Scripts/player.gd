@@ -10,12 +10,30 @@ extends CharacterBody3D
 const JUMP_VELOCITY = 4.5
 
 var globe_count: int = 0
-var max_globes_in_ring: int = 20
-var ring_radius: int = 3
+@export var max_globes_in_ring: int = 20
+@export var ring_radius: int = 3
+
+@export var day_night_cycle: Node
 
 var lives_count: int = 3
+var lost_life_tonight: bool = false
+var ring_active: bool = true
 
 var can_move: bool = true
+
+func _ready() -> void:
+	day_night_cycle.night_changed.connect(_on_night_changed)
+	
+	
+func _on_night_changed(night: bool) -> void:
+	if night:
+		lost_life_tonight = false
+		spawn_ring()
+	else:
+		ring_active = false
+		if lost_life_tonight:
+			for globe in get_tree().get_nodes_in_group("ring globes"):
+				globe.queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -23,22 +41,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	
-	# Puts collected globes in a ring around player
-	if Input.is_action_just_pressed("drop_globes"):
-		var globes_in_ring: int = min(globe_count, max_globes_in_ring)
-		
-		for i in range(globes_in_ring):
-			var new_globe = globe_scene.instantiate()
-			var globe_angle = TAU / globes_in_ring * i
-			get_tree().current_scene.add_child(new_globe)
-			new_globe.global_position = global_position + Vector3(cos(globe_angle) * ring_radius, -1, sin(globe_angle) * ring_radius)
-			
-			print("Globes Dropped!")
-			print(globes_in_ring)
-			print(new_globe)
-			print(globe_angle)
-		
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -63,12 +65,45 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+# Puts collected globes in a ring around player
+func spawn_ring():
+	var globes_in_ring: int = min(globe_count, max_globes_in_ring)
+	
+	for i in range(globes_in_ring):
+		spawn_globe(TAU / globes_in_ring * i)
+	
+	globe_count -= globes_in_ring
+	globe_count_label.text = str(globe_count)
+
+	
+func spawn_globe(angle: float) -> void:
+	var new_globe = globe_scene.instantiate()
+	get_tree().current_scene.add_child(new_globe)
+	new_globe.add_to_group("ring globes")
+	new_globe.global_position = global_position + Vector3(cos(angle) * ring_radius, -1, sin(angle) * ring_radius)
+	new_globe.tree_exiting.connect(_on_ring_globe_exiting.bind(angle))
+	print("angle: ", angle, " pos: ", new_globe.global_position)
+	
+
+func _on_ring_globe_exiting(angle: float) -> void:
+	if not ring_active or globe_count  <= 0:
+		return
+	globe_count -= 1
+	globe_count_label.text = "Globes: " + str(globe_count)
+	await get_tree().create_timer(0.5).timeout
+	if ring_active:
+		spawn_globe(angle)
+	else:
+		globe_count += 1
+	print_stack()
+
 #add globe count plus 1
 func add_globe():
 	globe_count += 1
 	globe_count_label.text = "Globes: " + str(globe_count)
-		
+	
 func lose_life():
+	lost_life_tonight = true
 	lives_count -= 1
 	lives_count_label.text = "Lives: " + str(lives_count)
 	print(lives_count)
