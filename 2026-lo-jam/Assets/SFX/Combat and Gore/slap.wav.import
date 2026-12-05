@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dan0kivrd2534"
+path="res://.godot/imported/slap.wav-ba8a3b26514962514504d55b07bb1bb2.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Combat and Gore/slap.wav"
+dest_files=["res://.godot/imported/slap.wav-ba8a3b26514962514504d55b07bb1bb2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

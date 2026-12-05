@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://du1wo2wcob7iw"
+path="res://.godot/imported/xylophone_level_start.wav-285824e9bf23d76d9ba4c723898c424f.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Musical Effects/xylophone_level_start.wav"
+dest_files=["res://.godot/imported/xylophone_level_start.wav-285824e9bf23d76d9ba4c723898c424f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1ojqaya6iw4p"
+path="res://.godot/imported/xylophone_chime_positive.wav-c2f6ad9e05cebb76d8fdd1e67738e457.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Musical Effects/xylophone_chime_positive.wav"
+dest_files=["res://.godot/imported/xylophone_chime_positive.wav-c2f6ad9e05cebb76d8fdd1e67738e457.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

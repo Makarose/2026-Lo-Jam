@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bem5yw5h3a457"
+path="res://.godot/imported/chips_in_sack_shake.wav-a506aef9b15a19e17a0eb92a1e68b236.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Card and Board/chips_in_sack_shake.wav"
+dest_files=["res://.godot/imported/chips_in_sack_shake.wav-a506aef9b15a19e17a0eb92a1e68b236.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

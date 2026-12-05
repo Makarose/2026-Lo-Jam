@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cehn6obhiieu7"
+path="res://.godot/imported/match_xylophone_10_MAX.wav-c74a09f8bf31f8e5bf2f5a61dccff522.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Match Three/match_xylophone_10_MAX.wav"
+dest_files=["res://.godot/imported/match_xylophone_10_MAX.wav-c74a09f8bf31f8e5bf2f5a61dccff522.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bamyg5opri4pn"
+path="res://.godot/imported/grand_piano_mystery.wav-f0f5af5118ebafd092302da2850b9b35.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Musical Effects/grand_piano_mystery.wav"
+dest_files=["res://.godot/imported/grand_piano_mystery.wav-f0f5af5118ebafd092302da2850b9b35.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

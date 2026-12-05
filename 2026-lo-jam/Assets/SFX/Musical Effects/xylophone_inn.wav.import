@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://4k7ecnsvb2sd"
+path="res://.godot/imported/xylophone_inn.wav-bb8921fa8f43e10865d47d8f365deb30.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Musical Effects/xylophone_inn.wav"
+dest_files=["res://.godot/imported/xylophone_inn.wav-bb8921fa8f43e10865d47d8f365deb30.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

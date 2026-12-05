@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bou6sv3orarr3"
+path="res://.godot/imported/vibraphone_chime_positive.wav-80f3419ff23a2a6c7db1ad777d3e6a9e.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/Musical Effects/vibraphone_chime_positive.wav"
+dest_files=["res://.godot/imported/vibraphone_chime_positive.wav-80f3419ff23a2a6c7db1ad777d3e6a9e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
