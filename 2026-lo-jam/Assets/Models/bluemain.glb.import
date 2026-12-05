@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cw0b7ffute1gq"
-path="res://.godot/imported/mainguy.glb-48ba9e2223698e680396d44f30de5568.scn"
+uid="uid://bthu5esgp3v54"
+path="res://.godot/imported/bluemain.glb-e4d17588ef13c7599b8b40a5d2f8742e.scn"
 
 [deps]
 
-source_file="res://Assets/mainguy.glb"
-dest_files=["res://.godot/imported/mainguy.glb-48ba9e2223698e680396d44f30de5568.scn"]
+source_file="res://Assets/Models/bluemain.glb"
+dest_files=["res://.godot/imported/bluemain.glb-e4d17588ef13c7599b8b40a5d2f8742e.scn"]
 
 [params]
 
