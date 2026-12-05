@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dyd4a54yyvjjy"]
 
 [ext_resource type="Script" uid="uid://73w34fuxjad1" path="res://Scripts/title_page.gd" id="1_u7noh"]
+[ext_resource type="AudioStream" uid="uid://dj2s16vjttso1" path="res://Assets/Music/Week 29 - Heart-Shaped CANDY.ogg" id="2_ybogb"]
 
 [node name="TitlePage" type="Control" unique_id=1835322377]
 layout_mode = 3
@@ -48,6 +49,11 @@ offset_right = 56.0
 offset_bottom = 87.0
 grow_horizontal = 2
 text = "GAME NAME"
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=70670287]
+stream = ExtResource("2_ybogb")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

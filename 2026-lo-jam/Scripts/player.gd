@@ -70,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	
 # Puts collected globes in a ring around player
 func spawn_ring():
+	ring_active = true
 	var globes_in_ring: int = min(globe_count, max_globes_in_ring)
 	
 	for i in range(globes_in_ring):

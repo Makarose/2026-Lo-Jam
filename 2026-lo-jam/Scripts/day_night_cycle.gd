@@ -3,6 +3,9 @@ extends Node
 signal night_changed(night: bool)
 signal transition_warning
 
+@onready var day_music: AudioStreamPlayer = $DayMusic
+@onready var night_music: AudioStreamPlayer = $NightMusic
+
 @export var sun: DirectionalLight3D
 @export var day_length = 10
 @export var time = 5.0 # day_length * 0.5 = start of day
@@ -12,6 +15,7 @@ signal transition_warning
 @export var spawn_radius: float = 20
 @export var time_bar: TextureProgressBar
 
+
 var last_lives: int = 3
 var is_night: bool = false:
 	set(value):
@@ -19,10 +23,12 @@ var is_night: bool = false:
 			return
 		is_night = value
 		night_changed.emit(is_night)
+var dawn_frozen: bool = false
 var warned: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	day_music.play()
 	time = day_length * 0.5
 	sun_pivot.rotation_degrees.y = 90.0
 	var day_enemy = day_enemy_scene.instantiate()
@@ -36,6 +42,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if dawn_frozen:
+		return
 	var player = get_tree().get_first_node_in_group("player")
 	if player.lives_count < last_lives:
 		last_lives = player.lives_count
@@ -65,6 +73,8 @@ func _process(delta: float) -> void:
 		warned = false
 		is_night = now_night
 		if is_night:
+			day_music.stop()
+			night_music.play()
 			get_tree().get_first_node_in_group("player").can_move = false
 			for day_enemy in get_tree().get_nodes_in_group("day_enemy"):
 				day_enemy.queue_free()
@@ -76,8 +86,7 @@ func _process(delta: float) -> void:
 			print("Night started")
 			print(night_enemy.global_position)
 		else: #day starts
-			play_dawn_sound()
-			get_tree().get_first_node_in_group("player").can_move = true
+			freeze_for_dawn()
 			for night_enemy in get_tree().get_nodes_in_group("night_enemy"):
 				night_enemy.queue_free()
 			for ring_globes in get_tree().get_nodes_in_group("ring globes"):
@@ -89,12 +98,16 @@ func _process(delta: float) -> void:
 			add_child(day_enemy)	
 			print("Day started")
 			print(day_enemy.global_position)
-
-
-func play_dawn_sound() -> void:
-	await get_tree().create_timer(0.8).timeout
-	var sfx := AudioStreamPlayer3D.new()
+			
+func freeze_for_dawn() -> void:
+	dawn_frozen = true
+	night_music.stop()
+	var sfx := AudioStreamPlayer.new()
 	sfx.stream = preload("res://Assets/SFX/Items/gem_collect.wav")
 	add_child(sfx)
-	sfx.finished.connect(sfx.queue_free)
 	sfx.play()
+	await sfx.finished
+	sfx.queue_free()
+	day_music.play()
+	get_tree().get_first_node_in_group("player").can_move = true
+	dawn_frozen = false
