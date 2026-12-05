@@ -1,25 +1,17 @@
 [gd_scene format=3 uid="uid://b138trlvp6hh5"]
 
 [ext_resource type="Script" uid="uid://b3ufvuj0lo5cg" path="res://Scripts/day_enemy.gd" id="1_hghv2"]
+[ext_resource type="PackedScene" uid="uid://d1p72kqhfpkbi" path="res://Assets/Models/dayenemy.glb" id="2_h5xbv"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_a2foq"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bma48"]
-radius = 1.0
-height = 3.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_bn7uo"]
+size = Vector3(2, 2, 2)
 
 [node name="DayEnemy" type="CharacterBody3D" unique_id=1478725560 groups=["day_enemy"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_hghv2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=236049326]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.4807813e-08, 0, 0.5675366)
-mesh = SubResource("CapsuleMesh_a2foq")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=451146890]
-transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 2.4807813e-08, 0.48375332, 0)
-mesh = SubResource("CapsuleMesh_a2foq")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=398686319]
-shape = SubResource("CapsuleShape3D_bma48")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_bn7uo")
 debug_color = Color(0.9, 0, 0.7800001, 1)
+
+[node name="dayenemy" parent="." unique_id=590151817 instance=ExtResource("2_h5xbv")]

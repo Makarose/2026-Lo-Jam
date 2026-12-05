@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		var direction = (Vector3(offset.x, 0, offset.z)).normalized()
 		var target_pos = Vector3(closest_globe.global_position.x, global_position.y, closest_globe.global_position.z)
 		if direction:
-			look_at(target_pos, Vector3.UP)
+			look_at(target_pos, Vector3.UP, true)
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
 	else:
