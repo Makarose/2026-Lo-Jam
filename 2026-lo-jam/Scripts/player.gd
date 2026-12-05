@@ -13,7 +13,7 @@ var nights_survived: int = 0
 const JUMP_VELOCITY = 4.5
 
 var globe_count: int = 0
-@export var max_globes_in_ring: int = 20
+@export var max_globes_in_ring: int = 10
 @export var ring_radius: int = 3
 
 @export var day_night_cycle: Node

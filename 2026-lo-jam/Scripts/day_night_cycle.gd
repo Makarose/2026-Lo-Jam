@@ -1,6 +1,7 @@
 extends Node
 
 signal night_changed(night: bool)
+signal transition_warning
 
 @export var sun: DirectionalLight3D
 @export var day_length = 10
@@ -18,6 +19,7 @@ var is_night: bool = false:
 			return
 		is_night = value
 		night_changed.emit(is_night)
+var warned: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -38,9 +40,20 @@ func _process(delta: float) -> void:
 	if player.lives_count < last_lives:
 		last_lives = player.lives_count
 		time = day_length * 0.5
+		warned = false
 	time += delta
 	if time >= day_length: 
 		time -= day_length
+		
+	var time_to_switch: float
+	if time < day_length * 0.5:
+		time_to_switch = day_length * 0.5 - time
+	else:
+		time_to_switch = day_length - time
+	
+	if time_to_switch <= 1.0 and not warned:
+		warned = true
+		transition_warning.emit()
 	
 	time_bar.value = 1.0 - fmod(time / day_length + 0.5, 1.0)
 		
@@ -49,6 +62,7 @@ func _process(delta: float) -> void:
 	
 	var now_night = day_fraction < 0.5
 	if now_night != is_night:
+		warned = false
 		is_night = now_night
 		if is_night:
 			get_tree().get_first_node_in_group("player").can_move = false
