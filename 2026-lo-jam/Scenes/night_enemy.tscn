@@ -1,24 +1,18 @@
 [gd_scene format=3 uid="uid://ckj1hsgdwglmc"]
 
 [ext_resource type="Script" uid="uid://ctnn5012x2t8s" path="res://Scripts/night_enemy.gd" id="1_8gqfq"]
+[ext_resource type="PackedScene" uid="uid://cmxvrieu5sxr7" path="res://Assets/Models/nightenemy.glb" id="2_72esr"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_bma48"]
-radius = 1.25
-
-[sub_resource type="TorusMesh" id="TorusMesh_a2foq"]
-
-[sub_resource type="PrismMesh" id="PrismMesh_clhuh"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pdra7"]
+points = PackedVector3Array(1, 0.21652305, -1, 1, -1, -1, 0.55931866, 1, -1, -0.00019574165, -1, 2, 0.39996088, -0.5135082, 0.79982376, -1, -1, -1, 0.39996088, -1, 0.79982376, -0.5595145, 1, -1, -0.7043853, 0.0056773424, -0.26203996, -0.72415817, -0.11922473, -0.17218089, -0.72415817, -1, -0.17218089, -1, 0.21652305, -1)
 
 [node name="NightEnemy" type="CharacterBody3D" unique_id=1783256102 groups=["night_enemy"]]
 collision_layer = 2
 script = ExtResource("1_8gqfq")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864710614]
-shape = SubResource("CylinderShape3D_bma48")
+[node name="nightenemy" parent="." unique_id=1179165951 instance=ExtResource("2_72esr")]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1201778829]
-mesh = SubResource("TorusMesh_a2foq")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=198368651]
+shape = SubResource("ConvexPolygonShape3D_pdra7")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=934356260]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.43688607, -0.7079922)
-mesh = SubResource("PrismMesh_clhuh")
+[editable path="nightenemy"]
