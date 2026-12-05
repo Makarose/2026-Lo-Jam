@@ -2,6 +2,7 @@ extends StaticBody3D
 
 @onready var globe_hit_points: Label3D = $GlobeHitPoints
 
+
 var ring_globe_hit_points: int = 1
 var fade_tween: Tween
 
@@ -13,7 +14,8 @@ func _ready() -> void:
 	fade_tween.tween_property($MeshInstance3D, "transparency", 0.0, 20.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	print(get_tree().get_first_node_in_group("day_night_cycle"))
 	var cycle = get_tree().get_first_node_in_group("day_night_cycle")
-	cycle.transition_warning.connect(fade_out)
+	if cycle:
+		cycle.transition_warning.connect(fade_out)
 
 func fade_out() -> void:
 	if fade_tween:
@@ -34,7 +36,14 @@ func lose_hp():
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	print("entered", body.name)
-	if body.name == "Night Enemy" or body.is_in_group("night_enemy"):
+	if body.is_in_group("night_enemy"):
+		var sfx := AudioStreamPlayer3D.new()
+		sfx.stream = preload("res://Assets/SFX/Combat and Gore/punch_2.wav")
+		get_tree().current_scene.add_child(sfx)
+		sfx.global_position = global_position
+		sfx.finished.connect(sfx.queue_free)
+		sfx.volume_db = -10.0
+		sfx.play()
 		body.bounce(global_position)
 		lose_hp()
 	if ring_globe_hit_points <= 0:

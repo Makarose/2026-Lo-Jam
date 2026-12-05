@@ -76,6 +76,7 @@ func _process(delta: float) -> void:
 			print("Night started")
 			print(night_enemy.global_position)
 		else: #day starts
+			play_dawn_sound()
 			get_tree().get_first_node_in_group("player").can_move = true
 			for night_enemy in get_tree().get_nodes_in_group("night_enemy"):
 				night_enemy.queue_free()
@@ -88,3 +89,12 @@ func _process(delta: float) -> void:
 			add_child(day_enemy)	
 			print("Day started")
 			print(day_enemy.global_position)
+
+
+func play_dawn_sound() -> void:
+	await get_tree().create_timer(0.8).timeout
+	var sfx := AudioStreamPlayer3D.new()
+	sfx.stream = preload("res://Assets/SFX/Items/gem_collect.wav")
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()

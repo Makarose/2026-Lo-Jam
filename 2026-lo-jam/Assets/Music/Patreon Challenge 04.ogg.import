@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bmt4r55cjtjbm"
+path="res://.godot/imported/Patreon Challenge 04.ogg-79862ab7f0e5f77e71645540d36f22c1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/Patreon Challenge 04.ogg"
+dest_files=["res://.godot/imported/Patreon Challenge 04.ogg-79862ab7f0e5f77e71645540d36f22c1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
