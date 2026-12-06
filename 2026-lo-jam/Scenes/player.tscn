@@ -30,6 +30,15 @@ _data = {
 &"walk": SubResource("Animation_dxo07")
 }
 
+[sub_resource type="SphereMesh" id="SphereMesh_a2foq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bma48"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.39215687)
+emission_enabled = true
+emission = Color(0.8862745, 0.8352941, 0.3019608, 1)
+emission_energy_multiplier = 2.0
+
 [node name="Player" type="CharacterBody3D" unique_id=301303305 groups=["player"]]
 script = ExtResource("1_cvnsp")
 globe_scene = ExtResource("2_vgqql")
@@ -97,5 +106,11 @@ text = "Nights Survived: 0"
 [node name="LoseLifeSound" type="AudioStreamPlayer3D" parent="." unique_id=635918338]
 stream = ExtResource("4_vgqql")
 volume_db = -10.0
+
+[node name="LivesBubble" type="MeshInstance3D" parent="." unique_id=811959486]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -1, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_a2foq")
+surface_material_override/0 = SubResource("StandardMaterial3D_bma48")
 
 [editable path="Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate/bluemain"]

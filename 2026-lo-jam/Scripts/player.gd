@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var lives_count_label: Label = $LivesCount/LivesCount
 @onready var nights_survived_label: Label = $NightsSurvived
 @onready var lose_life_sound: AudioStreamPlayer3D = $LoseLifeSound
+@onready var lives_bubble: MeshInstance3D = $LivesBubble
 
 
 @export var globe_scene: PackedScene
@@ -29,6 +30,7 @@ var ring_active: bool = true
 var can_move: bool = true
 
 func _ready() -> void:
+	lives_bubble.visible = false
 	GameState.nights_survived = 0
 	lives_count_label.text = "Lives: " + str(lives_count)
 	day_night_cycle.night_changed.connect(_on_night_changed)
@@ -40,6 +42,7 @@ func _on_night_changed(night: bool) -> void:
 		spawn_ring()
 	else:
 		ring_active = false
+		lives_bubble.visible = false
 		GameState.nights_survived += 1
 		nights_survived_label.text = "Nights Survived: " + str(GameState.nights_survived)
 
@@ -76,6 +79,7 @@ func _physics_process(delta: float) -> void:
 # Puts collected globes in a ring around player
 func spawn_ring():
 	ring_active = true
+	lives_bubble.visible = true
 	var globes_in_ring: int = min(globe_count, max_globes_in_ring)
 	
 	for i in range(globes_in_ring):
@@ -111,9 +115,11 @@ func add_globe():
 	globe_count += 1
 	globe_count_label.text = "Globes: " + str(globe_count)
 	
+	
 func lose_life():
 	lost_life_tonight = true
 	lives_count -= 1
+	lives_bubble.visible = false
 	lose_life_sound.play()
 	if lives_count <= 0:
 		get_tree().change_scene_to_file("res://Scenes/end_scene.tscn")

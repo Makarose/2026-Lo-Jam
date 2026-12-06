@@ -8,7 +8,7 @@ signal transition_warning
 
 @export var sun: DirectionalLight3D
 @export var anim_sky: AnimationPlayer
-@export var day_length = 10
+@export var day_length = 10.0
 @export var time = 5.0 # day_length * 0.5 = start of day
 @export var day_enemy_scene: PackedScene
 @export var night_enemy_scene: PackedScene
