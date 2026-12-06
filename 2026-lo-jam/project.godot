@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 UISound="*uid://bd7siihwkkrir"
 MenuMusic="*uid://of84ob4f0tym"
+GameState="*uid://dx1bn0dqpbcp"
 
 [display]
 

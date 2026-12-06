@@ -5,7 +5,6 @@ extends CharacterBody3D
 @onready var nights_survived_label: Label = $NightsSurvived
 @onready var lose_life_sound: AudioStreamPlayer3D = $LoseLifeSound
 
-var nights_survived: int = 0
 
 @export var globe_scene: PackedScene
 @export var _rotation_speed: float = TAU * 2
@@ -16,16 +15,22 @@ const JUMP_VELOCITY = 4.5
 var globe_count: int = 0
 @export var max_globes_in_ring: int = 10
 @export var ring_radius: int = 3
-
 @export var day_night_cycle: Node
+@export var lives_count: int = 3:
+	set(value):
+		lives_count = value
+		if lives_count_label:
+			lives_count_label.text = "Lives: " + str(lives_count)
+			
 
-var lives_count: int = 3
 var lost_life_tonight: bool = false
 var ring_active: bool = true
 
 var can_move: bool = true
 
 func _ready() -> void:
+	GameState.nights_survived = 0
+	lives_count_label.text = "Lives: " + str(lives_count)
 	day_night_cycle.night_changed.connect(_on_night_changed)
 	
 	
@@ -35,8 +40,8 @@ func _on_night_changed(night: bool) -> void:
 		spawn_ring()
 	else:
 		ring_active = false
-		nights_survived += 1
-		nights_survived_label.text = "Nights Survived: " + str(nights_survived)
+		GameState.nights_survived += 1
+		nights_survived_label.text = "Nights Survived: " + str(GameState.nights_survived)
 
 
 func _physics_process(delta: float) -> void:
@@ -109,7 +114,6 @@ func add_globe():
 func lose_life():
 	lost_life_tonight = true
 	lives_count -= 1
-	lives_count_label.text = "Lives: " + str(lives_count)
 	lose_life_sound.play()
 	if lives_count <= 0:
 		get_tree().change_scene_to_file("res://Scenes/end_scene.tscn")

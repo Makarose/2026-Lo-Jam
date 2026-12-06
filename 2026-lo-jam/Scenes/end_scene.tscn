@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://00la0pq5y4kn"]
 
-[ext_resource type="Script" uid="uid://dtoqm1cpet2dc" path="res://end_scene.gd" id="1_5pkqa"]
+[ext_resource type="Script" uid="uid://dtoqm1cpet2dc" path="res://Scripts/end_scene.gd" id="1_5pkqa"]
+[ext_resource type="PackedScene" uid="uid://bthu5esgp3v54" path="res://Assets/Models/bluemain.glb" id="2_8jdvl"]
+[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/globes.tscn" id="3_8p78e"]
+[ext_resource type="PackedScene" uid="uid://cmxvrieu5sxr7" path="res://Assets/Models/nightenemy.glb" id="5_20ln8"]
 
 [node name="EndScene" type="Control" unique_id=1740523058]
 layout_mode = 3
@@ -11,23 +14,148 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5pkqa")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=54955225]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21422243, 0.41408917, 0.55987054, 0.9882353)
+
+[node name="VBoxContainerText" type="VBoxContainer" parent="." unique_id=1342654902]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -344.0
+offset_top = -261.0
+offset_right = 344.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="YouSurvivedLabel" type="Label" parent="VBoxContainerText" unique_id=208475692]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "you survived"
+horizontal_alignment = 1
+
+[node name="NightsLabel" type="Label" parent="VBoxContainerText" unique_id=2108400616]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "0 Nights!"
+horizontal_alignment = 1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1546533652]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ReplayButton" type="Button" parent="HBoxContainer" unique_id=1761103706]
-layout_mode = 2
-text = "REPLAY"
-
-[node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=390154303]
-layout_mode = 2
-text = "QUIT"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -301.0
+offset_top = 197.0
+offset_right = 301.0
+offset_bottom = 277.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
 
 [node name="MainMenu" type="Button" parent="HBoxContainer" unique_id=264059367]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "MAIN MENU"
 
-[connection signal="pressed" from="HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[node name="ReplayButton" type="Button" parent="HBoxContainer" unique_id=1761103706]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "REPLAY"
+
+[node name="CreditsButton" type="Button" parent="HBoxContainer" unique_id=641422259]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "credits"
+
+[node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=390154303]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "QUIT"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=600377237]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 28.0
+offset_right = -23.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2129852143]
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Player" type="CharacterBody3D" parent="SubViewportContainer/SubViewport" unique_id=2020945940 groups=["player"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.15469, 1.446, 0)
+
+[node name="Pivot" type="Node3D" parent="SubViewportContainer/SubViewport/Player" unique_id=610890025]
+
+[node name="mainguy" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot" unique_id=521327063]
+
+[node name="CTRL_Move" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy" unique_id=1245149875]
+
+[node name="CTRL_Squash" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move" unique_id=40944153]
+transform = Transform3D(1.1547005, 0, 0, 0, 0.8660254, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CTRL_Rotate" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move/CTRL_Squash" unique_id=655717833]
+
+[node name="bluemain" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate" unique_id=975131745 instance=ExtResource("2_8jdvl")]
+transform = Transform3D(0.64921445, 0, -0.7606064, 0, 1.0000004, 0, 0.7606065, 0, 0.6492136, -1.7343987e-07, -0.5999507, 4.581665)
+
+[node name="Globes" parent="SubViewportContainer/SubViewport" unique_id=646777875 instance=ExtResource("3_8p78e")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -2, 1, 0)
+script = null
+
+[node name="Globes2" parent="SubViewportContainer/SubViewport" unique_id=1223832088 instance=ExtResource("3_8p78e")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 1, 0)
+script = null
+
+[node name="Globes3" parent="SubViewportContainer/SubViewport" unique_id=307730290 instance=ExtResource("3_8p78e")]
+transform = Transform3D(0.75, 0, 0, 0, 0.747146, -0.065366805, 0, 0.065366805, 0.747146, 2, 1, 0)
+script = null
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=852326216]
+transform = Transform3D(0.9999985, -0.000115669725, -0.0017414916, -7.2759468e-12, 0.9978015, -0.0662739, 0.0017453288, 0.06627379, 0.9978, -0.39926457, 1.3276479, 6.2039127)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1263289820]
+transform = Transform3D(-1, 1.5521506e-08, -0.00030216094, -0.00019149437, -0.77357084, 0.63370985, -0.00023373305, 0.63370985, 0.77357084, 0.29354858, 4.0497437, 10)
+
+[node name="NightEnemy" type="CharacterBody3D" parent="." unique_id=1783256102 groups=["night_enemy"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 1.0197662, 0)
+collision_layer = 2
+
+[node name="nightenemy" parent="NightEnemy" unique_id=1179165951 instance=ExtResource("5_20ln8")]
+
+[node name="Cube" parent="NightEnemy/nightenemy" index="0" unique_id=521724055]
+transform = Transform3D(0.9659261, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659261, 0.25578684, 0, 1.9835773)
+
 [connection signal="pressed" from="HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+
+[editable path="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate/bluemain"]
+[editable path="NightEnemy/nightenemy"]
