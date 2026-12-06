@@ -30,6 +30,11 @@ text = "PLAY"
 layout_mode = 2
 text = "EXIT"
 
+[node name="Label" type="Label" parent="." unique_id=1549024250]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 19.0
+
 [connection signal="pressed" from="HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

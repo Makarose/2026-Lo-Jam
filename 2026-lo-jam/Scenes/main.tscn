@@ -23,6 +23,7 @@ sky_material = SubResource("ProceduralSkyMaterial_ynf5e")
 background_mode = 2
 sky = SubResource("Sky_hptm8")
 ambient_light_source = 3
+ambient_light_energy = 2.0
 glow_enabled = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_344ge"]
@@ -272,6 +273,14 @@ anchor_right = 1.0
 offset_bottom = 23.0
 grow_horizontal = 2
 
+[node name="DayLabel" type="Label" parent="DayNightCycle/DayNightProgress/TextureProgressBar/HBoxContainer" unique_id=1939587059]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "DAY"
+horizontal_alignment = 1
+
 [node name="NightLabel" type="Label" parent="DayNightCycle/DayNightProgress/TextureProgressBar/HBoxContainer" unique_id=368449611]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -280,11 +289,11 @@ horizontal_alignment = 1
 
 [node name="DayMusic" type="AudioStreamPlayer" parent="DayNightCycle" unique_id=608181179]
 stream = ExtResource("8_ynf5e")
-volume_db = -10.0
+volume_db = -15.0
 
 [node name="NightMusic" type="AudioStreamPlayer" parent="DayNightCycle" unique_id=317693001]
 stream = ExtResource("9_hptm8")
-volume_db = -10.0
+volume_db = -15.0
 
 [node name="SunPivot" type="Node3D" parent="." unique_id=1772032203]
 unique_name_in_owner = true
@@ -293,14 +302,6 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.341651, 0)
 light_color = Color(1, 0.47843137, 0.23921569, 1)
 light_energy = 1.2
-
-[node name="DayLabel" type="Label" parent="SunPivot/Sun" unique_id=1939587059]
-offset_top = 73.0
-offset_right = 574.0
-offset_bottom = 96.0
-size_flags_horizontal = 3
-text = "DAY"
-horizontal_alignment = 1
 
 [node name="WallCollider" type="MeshInstance3D" parent="." unique_id=1539837933]
 visible = false
@@ -313,3 +314,8 @@ shape = SubResource("ConcavePolygonShape3D_6bp64")
 
 [node name="SkyColorAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1685014825]
 libraries/ = SubResource("AnimationLibrary_jkdf5")
+
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=567911197]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 5.872, 0)
+light_color = Color(0.007203922, 0.435195, 0.7383033, 1)
+light_energy = 0.5

@@ -95,3 +95,5 @@ text = "Nights Survived: 0"
 
 [node name="LoseLifeSound" type="AudioStreamPlayer3D" parent="." unique_id=635918338]
 stream = ExtResource("4_vgqql")
+
+[editable path="Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate/bluemain"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://73w34fuxjad1" path="res://Scripts/title_page.gd" id="1_u7noh"]
 [ext_resource type="AudioStream" uid="uid://dj2s16vjttso1" path="res://Assets/Music/Week 29 - Heart-Shaped CANDY.ogg" id="2_ybogb"]
+[ext_resource type="PackedScene" uid="uid://bthu5esgp3v54" path="res://Assets/Models/bluemain.glb" id="5_sx5cq"]
+[ext_resource type="PackedScene" uid="uid://d4hdix8ddas0t" path="res://Scenes/globes.tscn" id="7_wrnu0"]
 
 [node name="TitlePage" type="Control" unique_id=1835322377]
 layout_mode = 3
@@ -12,48 +14,129 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u7noh")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1596408442]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=449333900]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -46.0
-offset_top = -33.0
-offset_right = 46.0
-offset_bottom = 33.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.21422243, 0.41408917, 0.55987054, 0.9882353)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1596408442]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -422.0
+offset_right = 249.5
+offset_bottom = -338.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 25
 
 [node name="PlayButton" type="Button" parent="HBoxContainer" unique_id=761324957]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "PLAY"
 
 [node name="CreditsButton" type="Button" parent="HBoxContainer" unique_id=1165911282]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "CREDITS"
 
 [node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=1504827355]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "EXIT"
 
-[node name="Label" type="Label" parent="." unique_id=1308336561]
+[node name="TitleLabel" type="Label" parent="." unique_id=1308336561]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -41.0
-offset_top = 64.0
-offset_right = 56.0
-offset_bottom = 87.0
+offset_left = -324.0
+offset_top = 62.0
+offset_right = 366.0
+offset_bottom = 177.0
 grow_horizontal = 2
-text = "GAME NAME"
+theme_override_colors/font_color = Color(1, 1, 0.69411767, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 100
+text = "GLOWBLES"
+horizontal_alignment = 1
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=70670287]
 stream = ExtResource("2_ybogb")
 volume_db = -10.0
 autoplay = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1816017161]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 28.0
+offset_right = -23.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=736011970]
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Player" type="CharacterBody3D" parent="SubViewportContainer/SubViewport" unique_id=301303305 groups=["player"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.15469, 1.446, 0)
+
+[node name="Pivot" type="Node3D" parent="SubViewportContainer/SubViewport/Player" unique_id=655927977]
+
+[node name="mainguy" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot" unique_id=883512349]
+
+[node name="CTRL_Move" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy" unique_id=1962779585]
+
+[node name="CTRL_Squash" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move" unique_id=2096445242]
+transform = Transform3D(1.1547005, 0, 0, 0, 0.8660254, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CTRL_Rotate" type="Node3D" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move/CTRL_Squash" unique_id=1276988385]
+
+[node name="bluemain" parent="SubViewportContainer/SubViewport/Player/Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate" unique_id=975131745 instance=ExtResource("5_sx5cq")]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000002, 0, 3.5527137e-15, 0, 1, -1.7343979e-07, -1.5237112, 4.581665)
+
+[node name="Globes" parent="SubViewportContainer/SubViewport" unique_id=646777875 instance=ExtResource("7_wrnu0")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 1.0062256, 0, 0)
+script = null
+
+[node name="Globes2" parent="SubViewportContainer/SubViewport" unique_id=2529721 instance=ExtResource("7_wrnu0")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 3.6070557, 0, 0)
+script = null
+
+[node name="Globes3" parent="SubViewportContainer/SubViewport" unique_id=709728495 instance=ExtResource("7_wrnu0")]
+transform = Transform3D(0.75, 0, 0, 0, 0.747146, -0.065366805, 0, 0.065366805, 0.747146, 6, 0, 0)
+script = null
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1084161923]
+transform = Transform3D(0.7712623, 0.09032439, 0.63007617, -0.06231417, 0.99583995, -0.066480935, -0.6334599, 0.012011555, 0.77368224, 6.9608803, 1.1189575, 4.229309)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1483950210]
+transform = Transform3D(-0.00028266176, -0.35307708, 0.93559414, -0.000106671665, 0.9355942, 0.35307705, -0.99999994, 0, -0.00030212005, 11.293549, 3.0497437, 0)
 
 [connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
