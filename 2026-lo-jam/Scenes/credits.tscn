@@ -11,29 +11,105 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r18jl")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=650061766]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21422243, 0.41408917, 0.55987054, 0.9882353)
+
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=558075257]
-layout_mode = 0
-offset_left = 344.0
-offset_top = 147.0
-offset_right = 497.0
-offset_bottom = 187.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -188.0
+offset_top = -97.0
+offset_right = 188.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 25
 
 [node name="MenuButton" type="Button" parent="HBoxContainer" unique_id=64282741]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "MENU"
 
 [node name="PlayButton" type="Button" parent="HBoxContainer" unique_id=336419161]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "PLAY"
 
 [node name="ExitButton" type="Button" parent="HBoxContainer" unique_id=624832583]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "EXIT"
 
-[node name="Label" type="Label" parent="." unique_id=1549024250]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 19.0
+[node name="CreditsLabel" type="Label" parent="." unique_id=1549024250]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -201.5
+offset_top = 34.0
+offset_right = 201.5
+offset_bottom = 121.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 75
+text = "CREDITS"
+
+[node name="CreatorLabel" type="Label" parent="." unique_id=1278177520]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -393.0
+offset_top = -173.0
+offset_right = 393.0
+offset_bottom = -126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "CREATED BY: ROSEMARIE KAES"
+
+[node name="AssetCreatorsLabel" type="RichTextLabel" parent="." unique_id=1869505755]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -472.5
+offset_top = -94.0
+offset_right = 472.5
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ADDITIONAL ASSETS
+
+
+ASSET: FREE Music Loop Bundle
+CREATOR: ABSTRACTION
+LINK: https://tallbeard.itch.io/music-loop-bundle
+
+
+ASSET: 400+ Sounds Pack
+CREATOR: Chequered Ink
+LINK: https://ci.itch.io/400-sounds-pack
+
+ASSET: Kaph Font - OFL
+CREATOR: GGBotNet
+LINK: https://ggbot.itch.io/kaph-font"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
