@@ -1,8 +1,10 @@
 extends CharacterBody3D
 
-@onready var globe_count_label = $GlobeCount/GlobeCount
-@onready var lives_count_label: Label = $LivesCount/LivesCount
-@onready var nights_survived_label: Label = $NightsSurvived
+
+@onready var globe_count_label: Label = $MarginContainer/HBoxContainer/GlobeCount
+@onready var lives_count_label: Label = $MarginContainer/HBoxContainer/LivesCount
+@onready var nights_survived_label: Label = $MarginContainer/HBoxContainer/NightsSurvived
+@onready var globe_pick_up: AudioStreamPlayer = $GlobePickUp
 @onready var lose_life_sound: AudioStreamPlayer3D = $LoseLifeSound
 @onready var lives_bubble: MeshInstance3D = $LivesBubble
 
@@ -21,7 +23,7 @@ var globe_count: int = 0
 	set(value):
 		lives_count = value
 		if lives_count_label:
-			lives_count_label.text = "Lives: " + str(lives_count)
+			lives_count_label.text = "Night Shields: " + str(lives_count)
 			
 
 var lost_life_tonight: bool = false
@@ -32,7 +34,7 @@ var can_move: bool = true
 func _ready() -> void:
 	lives_bubble.visible = false
 	GameState.nights_survived = 0
-	lives_count_label.text = "Lives: " + str(lives_count)
+	lives_count_label.text = "Night Shields: " + str(lives_count)
 	day_night_cycle.night_changed.connect(_on_night_changed)
 	
 	
@@ -113,6 +115,7 @@ func _on_ring_globe_exiting(angle: float) -> void:
 #add globe count plus 1
 func add_globe():
 	globe_count += 1
+	globe_pick_up.play()
 	globe_count_label.text = "Globes: " + str(globe_count)
 	
 	

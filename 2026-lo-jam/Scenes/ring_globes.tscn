@@ -37,6 +37,7 @@ shape = SubResource("ConcavePolygonShape3D_4pr3m")
 
 [node name="GlobeHitPoints" type="Label3D" parent="." unique_id=661375279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.653147, 0)
+visible = false
 billboard = 1
 modulate = Color(0.81426114, 0.8385933, 0.2988567, 1)
 text = "1"

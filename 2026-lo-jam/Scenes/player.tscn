@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://djtvkb6b08agi" path="res://Scenes/ring_globes.tscn" id="2_vgqql"]
 [ext_resource type="PackedScene" uid="uid://bthu5esgp3v54" path="res://Assets/Models/bluemain.glb" id="3_vgqql"]
 [ext_resource type="AudioStream" uid="uid://buphjayvevuve" path="res://Assets/SFX/Combat and Gore/punch_3.wav" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://c03278bcghfjg" path="res://Assets/SFX/Musical Effects/music_box_chime_quick.wav" id="5_fkybt"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_clhuh"]
 
@@ -34,7 +35,7 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bma48"]
 transparency = 1
-albedo_color = Color(1, 1, 1, 0.39215687)
+albedo_color = Color(1, 1, 1, 0.19607843)
 emission_enabled = true
 emission = Color(0.8862745, 0.8352941, 0.3019608, 1)
 emission_energy_multiplier = 2.0
@@ -43,7 +44,6 @@ emission_energy_multiplier = 2.0
 script = ExtResource("1_cvnsp")
 globe_scene = ExtResource("2_vgqql")
 SPEED = 10.0
-lives_count = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057739643]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -0.008332849, -1.3803675, -0.038462996)
@@ -70,24 +70,6 @@ libraries/ = SubResource("AnimationLibrary_5rdsb")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=979157613]
 transform = Transform3D(1, 0, 0, 0, 0.9956219, 0.093471766, 0, -0.093471766, 0.9956219, 0, 1.5660976, 9.110085)
 
-[node name="GlobeCount" type="CanvasLayer" parent="." unique_id=202946884]
-
-[node name="GlobeCount" type="Label" parent="GlobeCount" unique_id=965441684]
-offset_left = 39.0
-offset_top = 401.0
-offset_right = 110.0
-offset_bottom = 424.0
-text = "Globes: 0"
-
-[node name="LivesCount" type="CanvasLayer" parent="." unique_id=1079737592]
-
-[node name="LivesCount" type="Label" parent="LivesCount" unique_id=1494482919]
-offset_left = 41.0
-offset_top = 353.0
-offset_right = 112.0
-offset_bottom = 376.0
-text = "Lives:"
-
 [node name="Area3D" type="Area3D" parent="." unique_id=2133636990]
 collision_mask = 3
 
@@ -95,13 +77,6 @@ collision_mask = 3
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -0.008332849, -1.3803675, -0.038462996)
 shape = SubResource("SphereShape3D_clhuh")
 debug_color = Color(0.6050306, 0.9174141, 0.99999994, 1)
-
-[node name="NightsSurvived" type="Label" parent="." unique_id=743940942]
-offset_left = 39.0
-offset_top = 313.0
-offset_right = 178.0
-offset_bottom = 336.0
-text = "Nights Survived: 0"
 
 [node name="LoseLifeSound" type="AudioStreamPlayer3D" parent="." unique_id=635918338]
 stream = ExtResource("4_vgqql")
@@ -112,5 +87,41 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -1, 0)
 cast_shadow = 0
 mesh = SubResource("SphereMesh_a2foq")
 surface_material_override/0 = SubResource("StandardMaterial3D_bma48")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=40854951]
+offset_right = 1152.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1423326429]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 25
+
+[node name="GlobeCount" type="Label" parent="MarginContainer/HBoxContainer" unique_id=965441684]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Globes: 0"
+
+[node name="LivesCount" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1494482919]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "night shields: 3"
+
+[node name="NightsSurvived" type="Label" parent="MarginContainer/HBoxContainer" unique_id=743940942]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Nights Survived: 0"
+
+[node name="GlobePickUp" type="AudioStreamPlayer" parent="." unique_id=854194952]
+stream = ExtResource("5_fkybt")
+volume_db = -15.0
 
 [editable path="Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate/bluemain"]

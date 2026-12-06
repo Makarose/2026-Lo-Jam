@@ -319,3 +319,6 @@ libraries/ = SubResource("AnimationLibrary_jkdf5")
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 5.872, 0)
 light_color = Color(0.007203922, 0.435195, 0.7383033, 1)
 light_energy = 0.5
+
+[editable path="Player"]
+[editable path="Player/Pivot/mainguy/CTRL_Move/CTRL_Squash/CTRL_Rotate/bluemain"]
