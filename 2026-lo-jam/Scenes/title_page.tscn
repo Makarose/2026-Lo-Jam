@@ -22,7 +22,7 @@ offset_top = -1.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5148446, 0.7227112, 0.88265926, 0.9882353)
+color = Color(0.5137255, 0.72156864, 0.88235295, 0.9882353)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1596408442]
 layout_mode = 1

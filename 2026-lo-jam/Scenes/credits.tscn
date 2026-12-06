@@ -96,18 +96,16 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "ADDITIONAL ASSETS
 
-
-ASSET: FREE Music Loop Bundle
 CREATOR: ABSTRACTION
+ASSET: FREE Music Loop Bundle
 LINK: https://tallbeard.itch.io/music-loop-bundle
 
-
-ASSET: 400+ Sounds Pack
 CREATOR: Chequered Ink
+ASSET: 400+ Sounds Pack
 LINK: https://ci.itch.io/400-sounds-pack
 
-ASSET: Kaph Font - OFL
 CREATOR: GGBotNet
+ASSET: Kaph Font - OFL
 LINK: https://ggbot.itch.io/kaph-font"
 horizontal_alignment = 1
 
